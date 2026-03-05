@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# Virtual environments
+.venv/
+venv/
+.env/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Logs and experiment tracking
+logs/
+wandb/
+*.log
+tb_logs/
+
+# Runtime outputs
+output/
+outputs/
+runs/
+results/
+
+# Data (user-provided)
+data/
+datasets/
+
+# Large checkpoint artifacts (download separately)
+checkpoints/**/model*.safetensors
+checkpoints/**/optimizer.bin
+checkpoints/**/random_states_*.pkl
+
+# Hugging Face / torch cache
+.huggingface/
+.cache/

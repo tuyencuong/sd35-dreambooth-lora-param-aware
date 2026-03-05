@@ -5,7 +5,8 @@ Two-stage workflow for parameter-aware microstructure generation and validation.
 
 
 ## 1. Project Overview
-This repository implements a parameter-aware diffusion pipeline for controllable microstructure generation. We adapt Stable Diffusion 3.5 Large to the materials domain using DreamBooth + LoRA, while injecting continuous (e.g., temperature/time/magnification) and categorical (e.g., cooling method/microconstituent) variables directly into the model’s conditioning. To validate realism beyond visual inspection, we provide a semantic segmentation–based evaluation workflow that enables physical descriptor and spatial statistics comparisons between real and generated microstructures, and we demonstrate portability across datasets (UHCS and Aachen-Heerlen).
+This repository implements a parameter-aware diffusion pipeline for controllable microstructure generation. We adapt Stable Diffusion 3.5 Large to the materials domain using DreamBooth + LoRA, while injecting continuous (e.g., temperature/time/magnification) and categorical (e.g., cooling method/microconstituent) variables directly into the model’s conditioning. To validate realism beyond visual inspection, we provide a semantic segmentation–based evaluation workflow that enables physical descriptor and spatial statistics comparisons between real and generated microstructures, and we demonstrate portability across datasets (UHCS and Aachen-Heerlen). The framework is applicable to other image domains where paired continuous metadata and/or categorical labels are available.
+
 
 > **Hardware note:** SD3.5-Large is compute-intensive. Fine-tuning is intended for GPU environments. It is recommended to use RTX A6000 (48GB) or A100 (80 GB). You can try with RTX 4090, etc. by using smaller batch sizes or lower rank (r=2,4, etc.).
 
@@ -32,8 +33,8 @@ For full method details, experiments, and scientific context, see the paper:
 
 ## 4. Quickstart
 ```bash
-git clone https://github.com/tuyencuong/Parameter-aware-Stable-Diffusion-3.5-fine-tuning-DreamBooth-LoRA-.git
-cd Parameter-aware-Stable-Diffusion-3.5-fine-tuning-DreamBooth-LoRA
+git remote set-url origin https://github.com/tuyencuong/sd35-dreambooth-lora-param-aware.git
+cd sd35-dreambooth-lora-param-aware
 
 python -m venv .venv
 source .venv/bin/activate
@@ -169,7 +170,7 @@ accelerate launch --config_file configs/accelerate_single_gpu.yaml src/train.py 
 * `--output_dir`: checkpoints/logs destination.
 * `--param_schema`: conditioning schema (`Aachen` or `UHCS`).
 * `--seed` and `--deterministic`: reproducibility controls.
-* `--with_prior_preservation`: enable prior-preservation training (**requires additional class-related arguments; see `src/train.py --help`**).
+
 
 ### Outputs
 
@@ -220,7 +221,7 @@ python src/inference.py \
   --save_metadata
 ```
 
-Batch inference (UHCS, 5 cases from `test_conditions`):
+Batch inference (all your validation/testing cases (.txt files) in the corresponding folders):
 
 ```bash
 python src/inference.py \
@@ -231,7 +232,7 @@ python src/inference.py \
   --param_schema UHCS \
   --num_images 1 \
   --num_inference_steps 8 \
-  --output_dir ./outputs/inference_uhcs_5cases \
+  --output_dir ./outputs/inference_all_cases \
   --save_metadata
 ```
 

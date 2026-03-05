@@ -257,6 +257,8 @@ bash scripts/infer_aachen.sh /path/to/stable-diffusion-3.5-large ./checkpoints/c
 ## 11. Semantic Segmentation
 
 Segmentation code and usage guide are maintained in a separate repository and are not bundled in this release.
+Please refer our code for segmentation here:
+https://github.com/tuyencuong/Semantic-segmentation-on-UHCS-and-Aachen
 
 ---
 
